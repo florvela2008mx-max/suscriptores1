@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Suscripción</title>
+
+    <style>
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .formulario {
+            background: #1e293b;
+            padding: 35px;
+            border-radius: 16px;
+            width: 350px;
+            max-width: 90%;
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.3);
+            border: 1px solid #334155;
+        }
+
+        h2 {
+            text-align: center;
+            color: #f1f5f9;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: 500;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 2px solid #334155;
+            background: #0f172a;
+            color: #f1f5f9;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="email"]:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .terminos {
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminos input {
+            accent-color: #3b82f6;
+            width: 18px;
+            height: 18px;
+        }
+
+        .terminos label {
+            margin: 0;
+            font-weight: 400;
+            font-size: 13px;
+        }
+
+        button {
+            margin-top: 22px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .mensaje {
+            margin-top: 14px;
+            text-align: center;
+            color: #4ade80;
+            display: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <form class="formulario" id="formulario">
+        <h2>Suscripción</h2>
+
+        <label for="correo">Correo electrónico</label>
+        <input 
+            type="email" 
+            id="correo" 
+            name="correo" 
+            placeholder="ejemplo@correo.com" 
+            required>
+
+        <div class="terminos">
+            <input 
+                type="checkbox" 
+                id="terminos" 
+                name="terminos" 
+                required>
+            <label for="terminos">Acepto los términos y condiciones</label>
+        </div>
+
+        <button type="submit">Suscribirse</button>
+
+        <p id="mensaje" class="mensaje">✅ Se ha suscrito correctamente</p>
+    </form>
+
+    <script>
+        const formulario = document.getElementById("formulario");
+        const mensaje = document.getElementById("mensaje");
+
+        formulario.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            mensaje.style.display = "block";
+            formulario.reset();
+        });
+    </script>
+
+</body>
+</html>
